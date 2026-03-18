@@ -37,8 +37,8 @@ router.post('/update-images', upload.fields([{ name: 'avatar', maxCount: 1 }, { 
         };
 
         if (newNickname) updateData.nickname = newNickname;
-        if (req.files?.avatar) updateData.avatar = 'http://127.0.0.1:5000/uploads/' + req.files.avatar[0].filename;
-        if (req.files?.banner) updateData.banner = 'http://127.0.0.1:5000/uploads/' + req.files.banner[0].filename;
+        if (req.files?.avatar) updateData.avatar = 'https://nexus-api-server-9g9o.onrender.com/uploads/' + req.files.avatar[0].filename;
+        if (req.files?.banner) updateData.banner = 'https://nexus-api-server-9g9o.onrender.com/uploads/' + req.files.banner[0].filename;
 
         const updatedUser = await User.findOneAndUpdate(
             { nickname: oldNickname },
